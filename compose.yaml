@@ -1,0 +1,256 @@
+
+name: nidh
+
+# ============================================================
+# Shared RabbitMQ configuration
+# ============================================================
+
+x-rabbit-base: &rabbit-base
+  image: rabbitmq:4.1-management
+  environment:
+    RABBITMQ_ERLANG_COOKIE: ${RABBITMQ_ERLANG_COOKIE:-NIDHsyntheticLocalCookieOnly123}
+    RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-nidh}
+    RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-nidh_dev_only}
+  volumes:
+    - ./infra/rabbitmq/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
+  networks:
+    - nidh
+  restart: unless-stopped
+
+# ============================================================
+# Shared YugabyteDB configuration
+# ============================================================
+
+x-yb-base: &yb-base
+  image: yugabytedb/yugabyte:2026.1.3.0-b100
+  networks:
+    - nidh
+  restart: unless-stopped
+
+services:
+
+  # ==========================================================
+  # Initialize YugabyteDB storage permissions
+  # ==========================================================
+
+  yb_permissions:
+    image: alpine:3.20
+    user: "0:0"
+    command:
+      - sh
+      - -c
+      - "chown -R 10001:100 /data/yb1 /data/yb2 /data/yb3"
+    volumes:
+      - yb1-data:/data/yb1
+      - yb2-data:/data/yb2
+      - yb3-data:/data/yb3
+    restart: "no"
+
+  # ==========================================================
+  # RabbitMQ broker cluster
+  # ==========================================================
+
+  rabbit1:
+    <<: *rabbit-base
+    hostname: rabbit1
+    volumes:
+      - ./infra/rabbitmq/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
+      - rabbit1-data:/var/lib/rabbitmq
+    ports:
+      - "127.0.0.1:15672:15672"
+
+  rabbit2:
+    <<: *rabbit-base
+    hostname: rabbit2
+    depends_on:
+      - rabbit1
+    volumes:
+      - ./infra/rabbitmq/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
+      - rabbit2-data:/var/lib/rabbitmq
+
+  rabbit3:
+    <<: *rabbit-base
+    hostname: rabbit3
+    depends_on:
+      - rabbit1
+    volumes:
+      - ./infra/rabbitmq/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
+      - rabbit3-data:/var/lib/rabbitmq
+
+  # ==========================================================
+  # YugabyteDB distributed database
+  # ==========================================================
+
+  yb1:
+    <<: *yb-base
+    hostname: yb1
+    depends_on:
+      yb_permissions:
+        condition: service_completed_successfully
+    command:
+      - bin/yugabyted
+      - start
+      - --base_dir=/home/yugabyte/yb_data
+      - --background=false
+    volumes:
+      - yb1-data:/home/yugabyte/yb_data
+    ports:
+      - "127.0.0.1:5433:5433"
+      - "127.0.0.1:7001:7000"
+
+  yb2:
+    <<: *yb-base
+    hostname: yb2
+    depends_on:
+      yb_permissions:
+        condition: service_completed_successfully
+      yb1:
+        condition: service_started
+    command:
+      - bin/yugabyted
+      - start
+      - --join=yb1
+      - --base_dir=/home/yugabyte/yb_data
+      - --background=false
+    volumes:
+      - yb2-data:/home/yugabyte/yb_data
+
+  yb3:
+    <<: *yb-base
+    hostname: yb3
+    depends_on:
+      yb_permissions:
+        condition: service_completed_successfully
+      yb1:
+        condition: service_started
+    command:
+      - bin/yugabyted
+      - start
+      - --join=yb1
+      - --base_dir=/home/yugabyte/yb_data
+      - --background=false
+    volumes:
+      - yb3-data:/home/yugabyte/yb_data
+
+  # ==========================================================
+  # PostgreSQL reporting database
+  # ==========================================================
+
+  postgres_read:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${READ_DB_USER:-nidh_read}
+      POSTGRES_PASSWORD: ${READ_DB_PASS:-synthetic_read_dev_only}
+      POSTGRES_DB: ${READ_DB_NAME:-nidh_read}
+    volumes:
+      - pg-read-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U ${READ_DB_USER:-nidh_read} -d ${READ_DB_NAME:-nidh_read}
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    networks:
+      - nidh
+
+  # ==========================================================
+  # Redis
+  # ==========================================================
+
+  redis:
+    image: redis:7.4-alpine
+    command:
+      - redis-server
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+    networks:
+      - nidh
+
+  # ==========================================================
+  # FastAPI ingestion and read service
+  # ==========================================================
+
+  api:
+    build: .
+    command:
+      - uvicorn
+      - app.api:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      - rabbit1
+      - rabbit2
+      - rabbit3
+      - yb1
+      - redis
+    networks:
+      - nidh
+
+  # ==========================================================
+  # Vaccination processing worker
+  # ==========================================================
+
+  worker:
+    build: .
+    command:
+      - python
+      - -m
+      - app.worker
+    env_file:
+      - .env
+    depends_on:
+      - rabbit1
+      - rabbit2
+      - rabbit3
+      - yb1
+    networks:
+      - nidh
+
+  # ==========================================================
+  # YugabyteDB to PostgreSQL projector
+  # ==========================================================
+
+  projector:
+    build: .
+    command:
+      - python
+      - -m
+      - app.projector
+    env_file:
+      - .env
+    depends_on:
+      - yb1
+      - postgres_read
+    networks:
+      - nidh
+
+# ============================================================
+# Persistent Docker volumes
+# ============================================================
+
+volumes:
+  rabbit1-data:
+  rabbit2-data:
+  rabbit3-data:
+
+  yb1-data:
+  yb2-data:
+  yb3-data:
+
+  pg-read-data:
+
+# ============================================================
+# Docker network
+# ============================================================
+
+networks:
+  nidh:
