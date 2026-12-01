@@ -1,0 +1,31 @@
+{
+  "run_id": "SENSOR-ed5fc1fcaa1e",
+  "started_at": "2026-12-01T03:13:37.249205+00:00",
+  "finished_at": "2026-12-01T03:13:58.219286+00:00",
+  "target_rate_readings_per_second": 2.65,
+  "target_duration_seconds": 20.0,
+  "batch_size": 5,
+  "workers": 8,
+  "max_pending": 32,
+  "dispatch_elapsed_seconds": 20.0,
+  "total_elapsed_including_drain": 20.97,
+  "attempted_readings": 55,
+  "acknowledged_readings": 55,
+  "offered_rate_during_window": 2.75,
+  "acknowledged_rate_including_drain": 2.623,
+  "http_error_batches": 0,
+  "transport_error_batches": 0,
+  "latency_mean_ms": 2070.401,
+  "latency_p50_ms": 2069.225,
+  "latency_p95_ms": 2093.177,
+  "latency_p99_ms": 2096.7946,
+  "max_schedule_lag_ms": 1.5655773495382164,
+  "limitations": [
+    "HTTP acknowledgement is not database commit.",
+    "Database reconciliation is required.",
+    "Sensor client count assumes k=20.",
+    "Sensor observation timestamps are simulated.",
+    "HTTP latency excludes client scheduling delay.",
+    "Acknowledgements may finish after the dispatch window."
+  ]
+}

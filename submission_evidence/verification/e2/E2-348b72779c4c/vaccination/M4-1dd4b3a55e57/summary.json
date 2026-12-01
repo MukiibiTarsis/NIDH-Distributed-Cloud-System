@@ -1,0 +1,10 @@
+{
+  "run_id": "E2-348b72779c4c",
+  "attempted_records": 59600,
+  "acknowledged_records": 59600,
+  "http_error_batches": 0,
+  "transport_error_batches": 0,
+  "latency_p50_ms": 2092.2780000000002,
+  "latency_p95_ms": 2143.7339500000003,
+  "latency_p99_ms": 2235.3584199999996
+}

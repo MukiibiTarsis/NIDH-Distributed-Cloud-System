@@ -3,7 +3,9 @@
 
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import HTMLResponse
+
 from .read_db import connect
+
 
 router = APIRouter()
 
@@ -200,4 +202,67 @@ def dashboard_data():
         raise HTTPException(
             status_code=503,
             detail="Dashboard reporting data unavailable"
+        ) from exc
+
+
+@router.get("/dashboard/facilities/{facility_id}")
+def facility_dashboard_data(facility_id: str):
+    """Retrieve vaccination summaries for one facility.
+
+    Uses the PostgreSQL CQRS read projection.
+    Does not modify vaccination or projection records.
+    """
+    try:
+        with connect() as db:
+            with db.cursor() as cur:
+                cur.execute(
+                    """
+                    SELECT
+                        district_id,
+                        vaccine_code,
+                        vaccination_count,
+                        updated_at
+                    FROM facility_vaccine_summary
+                    WHERE facility_id = %s
+                    ORDER BY vaccine_code
+                    """,
+                    (facility_id,),
+                )
+
+                rows = cur.fetchall()
+
+        if not rows:
+            raise HTTPException(
+                status_code=404,
+                detail="No vaccination summary for this facility",
+            )
+
+        return {
+            "facility_id": facility_id,
+            "district_id": rows[0][0],
+            "total_vaccinations": sum(
+                int(row[2]) for row in rows
+            ),
+            "vaccines": [
+                {
+                    "vaccine_code": row[1],
+                    "vaccination_count": int(row[2]),
+                    "updated_at": (
+                        row[3].isoformat()
+                        if row[3] is not None
+                        else None
+                    ),
+                }
+                for row in rows
+            ],
+            "read_path": "PostgreSQL CQRS projection",
+        }
+
+    except HTTPException:
+        raise
+
+    except Exception as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="Facility reporting data unavailable",
         ) from exc

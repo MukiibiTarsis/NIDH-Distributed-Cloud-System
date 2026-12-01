@@ -1,0 +1,56 @@
+{
+  "run_id": "E3-24f519e4fedf",
+  "started_at": "2026-12-01T10:00:51.020304+00:00",
+  "finished_at": "2026-12-01T10:11:10.042636+00:00",
+  "duration_seconds": 600,
+  "concurrent_virtual_users_configured": 200,
+  "virtual_users_summary": 140,
+  "virtual_users_facility": 60,
+  "total_dashboard_requests": 11828,
+  "successful_dashboard_requests": 11828,
+  "failed_dashboard_requests": 0,
+  "dashboard_requests_per_second": 19.713,
+  "actual_summary_query_fraction": 0.6995,
+  "actual_facility_query_fraction": 0.3005,
+  "queries": {
+    "summary": {
+      "requests": 8274,
+      "successful_requests": 8274,
+      "failed_requests": 0,
+      "success_rate_percent": 100.0,
+      "latency_mean_ms": 6548.145,
+      "latency_p50_ms": 6826.8045,
+      "latency_p95_ms": 12176.798450000002,
+      "latency_p99_ms": 13328.415980000003,
+      "http_status_distribution": {
+        "200": 8274
+      }
+    },
+    "facility": {
+      "requests": 3554,
+      "successful_requests": 3554,
+      "failed_requests": 0,
+      "success_rate_percent": 100.0,
+      "latency_mean_ms": 6390.506,
+      "latency_p50_ms": 6710.244000000001,
+      "latency_p95_ms": 11871.9611,
+      "latency_p99_ms": 12941.96505,
+      "http_status_distribution": {
+        "200": 3554
+      }
+    }
+  },
+  "e1_coordinator_exit_code": 0,
+  "e1_console_path": "E:\\Exams\\Cloud and Distributd Computing\\NIDH_Milestone3_Hybrid_Starter\\artifacts\\m4\\e3\\E3-24f519e4fedf\\e1_console.txt",
+  "dashboard_requests_log": "E:\\Exams\\Cloud and Distributd Computing\\NIDH_Milestone3_Hybrid_Starter\\artifacts\\m4\\e3\\E3-24f519e4fedf\\dashboard_requests.jsonl",
+  "limitations": [
+    "200 configured virtual users do not imply 200 simultaneously active TCP requests.",
+    "Each user has at most one request in flight.",
+    "The expected 70/30 request mix is based on 140 summary users and 60 facility users; actual request counts may differ.",
+    "All facility queries target F0001.",
+    "Client think time is 10 seconds.",
+    "HTTP request latency excludes user think time.",
+    "E1 coordinator provides separate ingestion, RabbitMQ and Docker resource evidence.",
+    "Acknowledged ingestion records must be reconciled after all queues drain."
+  ]
+}

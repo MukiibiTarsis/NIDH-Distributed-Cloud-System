@@ -1,0 +1,21 @@
+{
+  "run_id": "SENSOR-5284f74b1282",
+  "target_rate": 2.65,
+  "duration": 20.0,
+  "elapsed_seconds": 21.772,
+  "attempted_readings": 50,
+  "acknowledged_readings": 50,
+  "attempted_rate": 2.297,
+  "acknowledged_rate": 2.297,
+  "error_batches": 0,
+  "latency_mean_ms": 2074.173,
+  "latency_p50_ms": 2065.0851000009425,
+  "latency_p95_ms": 2126.519575000202,
+  "latency_p99_ms": 2134.3641549985477,
+  "max_schedule_lag_ms": 2693.5948245190957,
+  "limitations": [
+    "Sensor reading acceptance is not database commit.",
+    "Database reconciliation is a separate step.",
+    "This generator uses sequential HTTP batches."
+  ]
+}

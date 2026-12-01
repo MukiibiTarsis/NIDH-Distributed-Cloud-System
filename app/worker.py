@@ -1,8 +1,15 @@
 
 """NIDH vaccination worker.
 
-Consumes three RabbitMQ quorum queues, validates vaccination records,
-stores outcomes in YugabyteDB, and logs basic processing metrics.
+Consumes three RabbitMQ quorum queues, validates vaccination
+records, stores replay-safe outcomes in YugabyteDB, and records
+processing metrics.
+
+Optimization:
+Reuse one database connection per batch while maintaining
+separate serializable transactions for individual records.
+
+RabbitMQ ACK occurs only after every record has been processed.
 """
 
 import json
@@ -12,7 +19,11 @@ from uuid import UUID
 
 import psycopg
 
-from .broker import connect as broker_connect, declare_queues, QUEUE_NAMES
+from .broker import (
+    connect as broker_connect,
+    declare_queues,
+    QUEUE_NAMES,
+)
 from .db import connect as db_connect, init_schema
 from .models import VACCINES
 from .monitoring import record_success, record_failure
@@ -22,22 +33,34 @@ logging.basicConfig(level=logging.INFO)
 log = logging.getLogger("nidh.worker")
 
 
-def process_record(batch_id, record):
-    """Store one vaccination or rejection with replay-safe outcomes."""
+def process_record(db, batch_id, record):
+    """Process one record using the existing database connection.
+
+    Each record gets its own serializable transaction.
+
+    A committed record remains committed even if a later record
+    causes the batch to be requeued.
+    """
 
     rid = UUID(record["record_id"])
 
     for attempt in range(5):
         try:
-            with db_connect() as db:
+            # This transaction is independent of the other records.
+            # On failure, psycopg rolls it back automatically.
+            with db.transaction():
                 with db.cursor() as cur:
                     cur.execute(
                         "SET TRANSACTION ISOLATION LEVEL SERIALIZABLE"
                     )
 
-                    # Skip records already processed.
+                    # Already processed record: safe replay.
                     cur.execute(
-                        "SELECT status FROM ingestion_outcomes WHERE record_id=%s",
+                        """
+                        SELECT status
+                        FROM ingestion_outcomes
+                        WHERE record_id = %s
+                        """,
                         (rid,),
                     )
 
@@ -51,6 +74,7 @@ def process_record(batch_id, record):
 
                     if vaccine not in VACCINES:
                         reason = "INVALID_VACCINE"
+
                     elif not 1 <= dose <= 3:
                         reason = "INVALID_DOSE"
 
@@ -83,10 +107,12 @@ def process_record(batch_id, record):
                         )
 
                         status = (
-                            "STORED" if cur.fetchone() else "DUPLICATE"
+                            "STORED"
+                            if cur.fetchone()
+                            else "DUPLICATE"
                         )
 
-                        # Only new vaccinations create projection events.
+                        # Only new records enter the read projection.
                         if status == "STORED":
                             cur.execute(
                                 """
@@ -99,7 +125,9 @@ def process_record(batch_id, record):
                                     vaccine_code,
                                     event_type
                                 )
-                                VALUES (%s, %s, %s, %s, %s, 'VACCINATION_STORED')
+                                VALUES
+                                (%s, %s, %s, %s, %s,
+                                 'VACCINATION_STORED')
                                 ON CONFLICT (event_id) DO NOTHING
                                 """,
                                 (
@@ -114,7 +142,8 @@ def process_record(batch_id, record):
                     else:
                         status = "REJECTED"
 
-                    # Store outcome for batch status and replay protection.
+                    # Persist the outcome for replay protection
+                    # and batch-status reporting.
                     cur.execute(
                         """
                         INSERT INTO ingestion_outcomes
@@ -141,6 +170,7 @@ def process_record(batch_id, record):
                         ),
                     )
 
+            # Transaction committed successfully.
             return
 
         except (
@@ -154,42 +184,53 @@ def process_record(batch_id, record):
 
 
 def process_batch(batch):
-    """Process a batch and record its expected size."""
+    """Process a batch using exactly one database connection."""
 
     records = batch["records"]
 
-    # Reject envelopes with duplicate IDs inside the same batch.
-    record_ids = [record["record_id"] for record in records]
+    record_ids = [
+        record["record_id"]
+        for record in records
+    ]
 
     if len(set(record_ids)) != len(record_ids):
         raise ValueError(
             "Duplicate record_id values inside submitted batch"
         )
 
-    # Register the batch receipt.
+    # The connection is local to this batch.
+    # It is not shared with other worker processes.
     with db_connect() as db:
-        with db.cursor() as cur:
-            cur.execute(
-                """
-                INSERT INTO batch_receipts
-                (
-                    batch_id,
-                    expected_count,
-                    facility_id
-                )
-                VALUES (%s, %s, %s)
-                ON CONFLICT DO NOTHING
-                """,
-                (
-                    batch["batch_id"],
-                    len(records),
-                    records[0]["facility_id"],
-                ),
-            )
 
-    # Process each record with transactional protection.
-    for record in records:
-        process_record(batch["batch_id"], record)
+        # Transaction 1: store the batch receipt.
+        with db.transaction():
+            with db.cursor() as cur:
+                cur.execute(
+                    """
+                    INSERT INTO batch_receipts
+                    (
+                        batch_id,
+                        expected_count,
+                        facility_id
+                    )
+                    VALUES (%s, %s, %s)
+                    ON CONFLICT DO NOTHING
+                    """,
+                    (
+                        batch["batch_id"],
+                        len(records),
+                        records[0]["facility_id"],
+                    ),
+                )
+
+        # Each record gets a fresh transaction on the same
+        # connection. Individual commits preserve replay safety.
+        for record in records:
+            process_record(
+                db,
+                batch["batch_id"],
+                record,
+            )
 
 
 def main():
@@ -204,7 +245,7 @@ def main():
 
             declare_queues(ch)
 
-            # One unacknowledged batch at a time per consumer.
+            # One unacknowledged batch per consumer.
             ch.basic_qos(prefetch_count=1)
 
             def handler(channel, method, properties, body):
@@ -213,17 +254,17 @@ def main():
                 try:
                     batch = json.loads(body)
 
-                    # Perform all database processing first.
+                    # Database commits happen before broker ACK.
                     process_batch(batch)
 
-                    elapsed = time.monotonic() - start_time
+                    elapsed = (
+                        time.monotonic() - start_time
+                    )
 
-                    # Acknowledge only after successful processing.
                     channel.basic_ack(
                         delivery_tag=method.delivery_tag
                     )
 
-                    # Record batch throughput and processing latency.
                     record_success(
                         len(batch["records"]),
                         elapsed,
@@ -243,7 +284,7 @@ def main():
 
                     time.sleep(1)
 
-            # Subscribe to all three logical queue partitions.
+            # Subscribe to all three vaccination queues.
             for queue in QUEUE_NAMES:
                 ch.basic_consume(
                     queue=queue,
@@ -251,7 +292,10 @@ def main():
                     auto_ack=False,
                 )
 
-            log.info("Consuming vaccination shards")
+            log.info(
+                "Consuming vaccination shards "
+                "with per-batch database connection reuse"
+            )
 
             ch.start_consuming()
 

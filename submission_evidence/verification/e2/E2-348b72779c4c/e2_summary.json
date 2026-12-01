@@ -1,0 +1,82 @@
+{
+  "run_id": "E2-348b72779c4c",
+  "started_at": "2026-12-01T07:19:12.504397+00:00",
+  "finished_at": "2026-12-01T07:50:22.207448+00:00",
+  "scale_divisor": 20,
+  "campaign_prescribed_seconds": 1800,
+  "load_scheduling_elapsed_seconds": 1860.124,
+  "expected_campaign_records_approx": 55012.5,
+  "attempted_records": 59600,
+  "acknowledged_records": 59600,
+  "http_error_batches": 0,
+  "transport_error_batches": 0,
+  "latency_p50_ms": 2092.2780000000002,
+  "latency_p95_ms": 2143.7339500000003,
+  "latency_p99_ms": 2235.3584199999996,
+  "max_observed_vaccination_queue_messages": 3434,
+  "rabbitmq_queue_samples": 150,
+  "docker_stats_samples": 103,
+  "monitor_errors": [],
+  "saturation": {
+    "timestamp": "2026-12-01T07:50:12.619778+00:00",
+    "elapsed_seconds": 1860.087,
+    "phase": "stress_2x",
+    "recent_backlog_growth": 132,
+    "backlog_at_detection": 3355,
+    "criterion": "Three increasing queue samples with backlog growth >= threshold during stress, after 60 seconds"
+  },
+  "phases": {
+    "ramp": {
+      "attempted_records": 6110,
+      "acknowledged_records": 6110,
+      "error_batches": 0,
+      "latency_p50_ms": 2082.614,
+      "latency_p95_ms": 2109.8315000000002,
+      "latency_p99_ms": 2139.2200000000003
+    },
+    "plateau": {
+      "attempted_records": 36670,
+      "acknowledged_records": 36670,
+      "error_batches": 0,
+      "latency_p50_ms": 2089.764,
+      "latency_p95_ms": 2137.722,
+      "latency_p99_ms": 2230.1322000000005
+    },
+    "decay": {
+      "attempted_records": 12230,
+      "acknowledged_records": 12230,
+      "error_batches": 0,
+      "latency_p50_ms": 2100.294,
+      "latency_p95_ms": 2148.5651000000003,
+      "latency_p99_ms": 2237.0127199999997
+    },
+    "stress_2x": {
+      "attempted_records": 4590,
+      "acknowledged_records": 4590,
+      "error_batches": 0,
+      "latency_p50_ms": 2109.752,
+      "latency_p95_ms": 2172.3614000000002,
+      "latency_p99_ms": 2304.47808
+    },
+    "stress_3x": {
+      "attempted_records": 0,
+      "acknowledged_records": 0,
+      "error_batches": 0,
+      "latency_p50_ms": null,
+      "latency_p95_ms": null,
+      "latency_p99_ms": null
+    }
+  },
+  "vaccination_evidence_dir": "E:\\Exams\\Cloud and Distributd Computing\\NIDH_Milestone3_Hybrid_Starter\\artifacts\\m4\\e2\\E2-348b72779c4c\\vaccination\\M4-1dd4b3a55e57",
+  "limitations": [
+    "Traffic is scheduled against a cumulative target curve; actual dispatch may lag.",
+    "Configured load is not committed DB throughput.",
+    "Publisher confirmations are not DB commits.",
+    "Queue observations are sampled, not exact peaks.",
+    "Queue message counts are batch counts.",
+    "Saturation detection uses an explicit queue-growth heuristic.",
+    "Client-side waiting is excluded from HTTP request latency.",
+    "Monitoring commands impose some overhead.",
+    "Database reconciliation is performed after RabbitMQ queues drain."
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "run_id": "E4-F3-ab101b4de3ce",
+  "scenario": "f3",
+  "affected_service": "worker",
+  "started_at": "2026-12-01T11:07:31.108626+00:00",
+  "finished_at": "2026-12-01T11:19:34.361472+00:00",
+  "baseline_seconds": 300,
+  "fault_duration_seconds": 120,
+  "post_recovery_seconds": 300,
+  "fault_command_result": {
+    "command": [
+      "docker",
+      "compose",
+      "kill",
+      "-s",
+      "SIGKILL",
+      "worker"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "Container nidh-worker-1 Killing \n Container nidh-worker-1 Killed",
+    "duration_seconds": 1.225
+  },
+  "restore_command_result": {
+    "command": [
+      "docker",
+      "compose",
+      "up",
+      "-d",
+      "--no-build",
+      "--no-deps",
+      "worker"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "Container nidh-worker-1 Starting \n Container nidh-worker-1 Started",
+    "duration_seconds": 1.779
+  },
+  "fault_injected": true,
+  "restoration_attempted": true,
+  "monitor_samples": 50,
+  "monitor_errors": 0,
+  "max_observed_queue_messages": 1461,
+  "e1_exit_code": 0,
+  "experiment_error": null,
+  "events_file": "E:\\Exams\\Cloud and Distributd Computing\\NIDH_Milestone3_Hybrid_Starter\\artifacts\\m4\\e4\\E4-F3-ab101b4de3ce\\events.jsonl",
+  "e1_console_file": "E:\\Exams\\Cloud and Distributd Computing\\NIDH_Milestone3_Hybrid_Starter\\artifacts\\m4\\e4\\E4-F3-ab101b4de3ce\\e1_console.txt",
+  "database_reconciliation": "PENDING",
+  "limitations": [
+    "The health probe checks API availability, not committed database transactions.",
+    "Queue samples are not exact peak backlog.",
+    "A successful Docker restart command does not independently prove service recovery.",
+    "Detection and recovery are inferred from sampled measurements and must be analysed.",
+    "Final database integrity requires queue drainage and record-level reconciliation."
+  ]
+}

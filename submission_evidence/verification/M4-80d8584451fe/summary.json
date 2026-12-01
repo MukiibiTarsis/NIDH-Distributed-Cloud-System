@@ -1,0 +1,26 @@
+{
+  "run_id": "M4-80d8584451fe",
+  "started_at": "2026-12-01T01:27:01.496119+00:00",
+  "finished_at": "2026-12-01T01:27:21.687147+00:00",
+  "target_rate_records_per_second": 5.0,
+  "target_duration_seconds": 20.0,
+  "batch_size": 10,
+  "actual_elapsed_seconds": 20.191,
+  "attempted_records": 90,
+  "acknowledged_records": 90,
+  "attempted_rate": 4.457,
+  "acknowledged_rate": 4.457,
+  "http_error_batches": 0,
+  "transport_error_batches": 0,
+  "latency_mean_ms": 2124.352,
+  "latency_p50_ms": 2090.601699997933,
+  "latency_p95_ms": 2286.786959999881,
+  "latency_p99_ms": 2342.440111998876,
+  "max_schedule_lag_ms": 1974.2745000003197,
+  "limitations": [
+    "Latencies measure HTTP acknowledgement, not DB commit.",
+    "No sensor ingestion is included.",
+    "No reconciliation against durable DB outcomes yet.",
+    "Single-client sequential batching may underdeliver when overloaded."
+  ]
+}

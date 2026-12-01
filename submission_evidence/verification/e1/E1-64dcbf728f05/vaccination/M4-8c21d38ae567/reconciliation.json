@@ -1,0 +1,32 @@
+{
+  "run_id": "M4-8c21d38ae567",
+  "kind": "vaccination",
+  "sent_records": 22000,
+  "unique_sent_ids": 22000,
+  "acknowledged_records": 22000,
+  "unique_acknowledged_ids": 22000,
+  "stored_vaccination_ids_from_run": 22000,
+  "processing_outcomes": {
+    "STORED": 22000
+  },
+  "acknowledged_missing_outcome_count": 0,
+  "acknowledged_missing_outcome_ids": [],
+  "stored_outcome_missing_row_count": 0,
+  "stored_outcome_missing_row_ids": [],
+  "acknowledged_without_vaccination_row_count": 0,
+  "acknowledged_without_vaccination_row_ids": [],
+  "duplicate_sent_ids": [],
+  "database_duplicate_record_id_groups": 0,
+  "database_duplicate_logical_dose_groups": 0,
+  "sent_batches": 2200,
+  "acknowledged_batches": 2200,
+  "unmatched_ack_batches": [],
+  "repeated_ack_batches": [],
+  "limitations": [
+    "Reconciliation is scoped to submitted IDs from this run.",
+    "Historical database records are not classified as phantoms.",
+    "A global phantom test requires complete sent-log provenance or an isolated baseline snapshot.",
+    "A successful broker acknowledgement does not guarantee a new vaccination row if a record is rejected or deduplicated.",
+    "Reconciliation should run after queues drain."
+  ]
+}

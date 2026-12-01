@@ -1,0 +1,15 @@
+{
+  "run_id": "E3-24f519e4fedf",
+  "duration_seconds": 600,
+  "users": 200,
+  "summary_users": 140,
+  "facility_users": 60,
+  "request_interval_seconds": 10,
+  "request_timeout_seconds": 15,
+  "summary_endpoint": "/dashboard/data",
+  "facility_endpoint": "/dashboard/facilities/F0001",
+  "vaccination_rate_records_per_second": 30.55,
+  "sensor_rate_readings_per_second": 2.65,
+  "scale_divisor": 20,
+  "created_at": "2026-12-01T10:00:46.799840+00:00"
+}

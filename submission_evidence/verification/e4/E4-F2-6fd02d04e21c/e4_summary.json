@@ -1,0 +1,56 @@
+{
+  "run_id": "E4-F2-6fd02d04e21c",
+  "scenario": "f2",
+  "affected_service": "rabbit2",
+  "started_at": "2026-12-01T14:12:07.235843+00:00",
+  "finished_at": "2026-12-01T14:18:56.002694+00:00",
+  "baseline_seconds": 300,
+  "fault_duration_seconds": 120,
+  "post_recovery_seconds": 300,
+  "fault_command_result": {
+    "command": [
+      "docker",
+      "compose",
+      "kill",
+      "-s",
+      "SIGKILL",
+      "rabbit2"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "Container nidh-rabbit2-1 Killing \n Container nidh-rabbit2-1 Killed",
+    "duration_seconds": 1.241
+  },
+  "restore_command_result": {
+    "command": [
+      "docker",
+      "compose",
+      "up",
+      "-d",
+      "--no-build",
+      "--no-deps",
+      "rabbit2"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Container nidh-rabbit2-1 Starting \n Container nidh-rabbit2-1 Error response from daemon: error while creating mount source path '/run/desktop/mnt/host/e/Exams/Cloud and Distributd Computing/NIDH_Milestone3_Hybrid_Starter/infra/rabbitmq/rabbitmq.conf': mkdir /run/desktop/mnt/host/e: file exists \nError response from daemon: error while creating mount source path '/run/desktop/mnt/host/e/Exams/Cloud and Distributd Computing/NIDH_Milestone3_Hybrid_Starter/infra/rabbitmq/rabbitmq.conf': mkdir /run/desktop/mnt/host/e: file exists",
+    "duration_seconds": 1.113
+  },
+  "fault_injected": true,
+  "restoration_attempted": true,
+  "monitor_samples": 22,
+  "monitor_errors": 1,
+  "max_observed_queue_messages": 478,
+  "e1_exit_code": null,
+  "experiment_error": "KeyboardInterrupt()",
+  "events_file": "E:\\Exams\\Cloud and Distributd Computing\\NIDH_Milestone3_Hybrid_Starter\\artifacts\\m4\\e4\\E4-F2-6fd02d04e21c\\events.jsonl",
+  "e1_console_file": "E:\\Exams\\Cloud and Distributd Computing\\NIDH_Milestone3_Hybrid_Starter\\artifacts\\m4\\e4\\E4-F2-6fd02d04e21c\\e1_console.txt",
+  "database_reconciliation": "PENDING",
+  "limitations": [
+    "The health probe checks API availability, not committed database transactions.",
+    "Queue samples are not exact peak backlog.",
+    "A successful Docker restart command does not independently prove service recovery.",
+    "Detection and recovery are inferred from sampled measurements and must be analysed.",
+    "Final database integrity requires queue drainage and record-level reconciliation."
+  ]
+}

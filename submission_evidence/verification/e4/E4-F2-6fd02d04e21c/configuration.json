@@ -1,0 +1,13 @@
+{
+  "run_id": "E4-F2-6fd02d04e21c",
+  "scenario": "f2",
+  "service": "rabbit2",
+  "baseline_seconds": 300,
+  "fault_seconds": 120,
+  "recovery_seconds": 300,
+  "total_seconds": 720,
+  "scale_divisor": 20,
+  "vaccination_rate": 30.55,
+  "sensor_rate": 2.65,
+  "created_at": "2026-12-01T14:12:02.942950+00:00"
+}

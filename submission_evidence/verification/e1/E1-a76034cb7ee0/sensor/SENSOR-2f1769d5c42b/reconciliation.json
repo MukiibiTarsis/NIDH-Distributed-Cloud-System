@@ -1,0 +1,24 @@
+{
+  "run_id": "SENSOR-2f1769d5c42b",
+  "kind": "sensor",
+  "sent_readings": 860,
+  "unique_sent_observations": 860,
+  "acknowledged_readings": 775,
+  "unique_acknowledged_observations": 775,
+  "stored_observations_from_run": 860,
+  "acknowledged_missing_storage_count": 0,
+  "acknowledged_missing_storage_ids": [],
+  "duplicate_sent_observations": [],
+  "database_duplicate_observation_groups": 0,
+  "sent_batches": 172,
+  "acknowledged_batches": 155,
+  "unmatched_ack_batches": [],
+  "repeated_ack_batches": [],
+  "limitations": [
+    "Reconciliation is scoped to submitted IDs from this run.",
+    "Historical database records are not classified as phantoms.",
+    "A global phantom test requires complete sent-log provenance or an isolated baseline snapshot.",
+    "A successful broker acknowledgement does not guarantee a new vaccination row if a record is rejected or deduplicated.",
+    "Reconciliation should run after queues drain."
+  ]
+}

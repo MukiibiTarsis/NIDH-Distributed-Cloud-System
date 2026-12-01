@@ -1,0 +1,29 @@
+{
+  "run_id": "E4-F1-2e435b575838",
+  "scenario": "f1",
+  "affected_service": "yb2",
+  "started_at": "2026-12-01T11:42:00.868821+00:00",
+  "finished_at": "2026-12-01T12:31:18.970963+00:00",
+  "baseline_seconds": 300,
+  "fault_duration_seconds": 120,
+  "post_recovery_seconds": 300,
+  "fault_command_result": null,
+  "restore_command_result": null,
+  "fault_injected": false,
+  "restoration_attempted": false,
+  "monitor_samples": 21,
+  "monitor_errors": 1,
+  "max_observed_queue_messages": 497,
+  "e1_exit_code": 0,
+  "experiment_error": null,
+  "events_file": "E:\\Exams\\Cloud and Distributd Computing\\NIDH_Milestone3_Hybrid_Starter\\artifacts\\m4\\e4\\E4-F1-2e435b575838\\events.jsonl",
+  "e1_console_file": "E:\\Exams\\Cloud and Distributd Computing\\NIDH_Milestone3_Hybrid_Starter\\artifacts\\m4\\e4\\E4-F1-2e435b575838\\e1_console.txt",
+  "database_reconciliation": "PENDING",
+  "limitations": [
+    "The health probe checks API availability, not committed database transactions.",
+    "Queue samples are not exact peak backlog.",
+    "A successful Docker restart command does not independently prove service recovery.",
+    "Detection and recovery are inferred from sampled measurements and must be analysed.",
+    "Final database integrity requires queue drainage and record-level reconciliation."
+  ]
+}

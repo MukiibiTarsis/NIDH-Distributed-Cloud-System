@@ -1,0 +1,24 @@
+{
+  "run_id": "E1-15761c8af3c6",
+  "created_at": "2026-12-01T05:51:58.391220+00:00",
+  "scale_divisor": 20,
+  "duration_seconds": 600.0,
+  "vaccination_rate_records_per_second": 30.55,
+  "sensor_rate_readings_per_second": 2.65,
+  "vaccination_batch_size": 10,
+  "sensor_batch_size": 5,
+  "vaccination_workers": 8,
+  "sensor_workers": 8,
+  "docker_monitor_interval_seconds": 5.0,
+  "queue_monitor_interval_seconds": 10.0,
+  "expected_queues": [
+    "vaccination.q0",
+    "vaccination.q1",
+    "vaccination.q2",
+    "sensor.readings.q"
+  ],
+  "environment": {
+    "python_version": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+    "project_directory": "E:\\Exams\\Cloud and Distributd Computing\\NIDH_Milestone3_Hybrid_Starter"
+  }
+}

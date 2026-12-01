@@ -1,0 +1,35 @@
+{
+  "run_id": "E5-596e670d6155",
+  "created_at": "2026-12-01T16:52:30.351900+00:00",
+  "duration_seconds": 600,
+  "restart_plan": [
+    {
+      "at_seconds": 90,
+      "service": "rabbit2"
+    },
+    {
+      "at_seconds": 165,
+      "service": "rabbit3"
+    },
+    {
+      "at_seconds": 240,
+      "service": "yb2"
+    },
+    {
+      "at_seconds": 315,
+      "service": "yb3"
+    },
+    {
+      "at_seconds": 390,
+      "service": "worker"
+    },
+    {
+      "at_seconds": 465,
+      "service": "sensor_worker"
+    }
+  ],
+  "vaccination_rate": 30.55,
+  "sensor_rate": 2.65,
+  "scope": "selected services; api, rabbit1, yb1 not restarted",
+  "reconciliation": "required after queues drain"
+}

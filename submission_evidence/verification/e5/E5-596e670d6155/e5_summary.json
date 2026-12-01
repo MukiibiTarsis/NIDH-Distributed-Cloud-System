@@ -1,0 +1,28 @@
+{
+  "run_id": "E5-596e670d6155",
+  "started_at": "2026-12-01T16:52:30.379777+00:00",
+  "completed_restarts": [
+    "rabbit2",
+    "rabbit3",
+    "yb2",
+    "yb3",
+    "worker",
+    "sensor_worker"
+  ],
+  "api_samples": 232,
+  "api_failures": 0,
+  "api_max_latency_ms": 903.69,
+  "monitor_errors": 0,
+  "max_sampled_queue_messages": 1218,
+  "e1_exit_code": 0,
+  "error": null,
+  "evidence_dir": "E:\\Exams\\Cloud and Distributd Computing\\NIDH_Milestone3_Hybrid_Starter\\artifacts\\m4\\e5\\E5-596e670d6155",
+  "reconciliation": "PASSED",
+  "finished_at": "2026-12-01T17:02:35.430273+00:00",
+  "elapsed_seconds": 605.05,
+  "e1_run_id": "E1-5d813958c5d1",
+  "verified_vaccination_records": 18330,
+  "verified_sensor_records": 1590,
+  "verified_total_records": 19920,
+  "global_phantom_detection": "NOT_TESTED"
+}

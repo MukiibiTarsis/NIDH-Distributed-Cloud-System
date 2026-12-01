@@ -216,6 +216,27 @@ services:
       - nidh
 
   # ==========================================================
+  # Dedicated sensor processing worker — Milestone 4
+  # ==========================================================
+
+  sensor_worker:
+    build: .
+    command:
+      - python
+      - -m
+      - app.sensor_worker
+    env_file:
+      - .env
+    depends_on:
+      - rabbit1
+      - rabbit2
+      - rabbit3
+      - yb1
+    networks:
+      - nidh
+    restart: unless-stopped
+
+  # ==========================================================
   # YugabyteDB to PostgreSQL projector
   # ==========================================================
 

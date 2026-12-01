@@ -1,0 +1,32 @@
+{
+  "run_id": "M4-792e1a3ff06f",
+  "started_at": "2026-12-01T16:52:31.129580+00:00",
+  "finished_at": "2026-12-01T17:02:32.959156+00:00",
+  "target_rate_records_per_second": 30.55,
+  "target_duration_seconds": 600.0,
+  "batch_size": 10,
+  "workers": 8,
+  "max_pending": 32,
+  "dispatch_elapsed_seconds": 600.002,
+  "total_elapsed_including_drain_seconds": 601.83,
+  "attempted_records": 18330,
+  "acknowledged_records": 18330,
+  "attempted_rate_during_window": 30.55,
+  "acknowledged_records_per_window_second": 30.55,
+  "acknowledged_rate_including_drain": 30.457,
+  "http_error_batches": 0,
+  "transport_error_batches": 0,
+  "latency_mean_ms": 2118.381,
+  "latency_p50_ms": 2101.078,
+  "latency_p95_ms": 2211.7019999999998,
+  "latency_p99_ms": 2440.04964,
+  "max_schedule_lag_ms": 1097.2660814004485,
+  "limitations": [
+    "Only vaccination ingestion is tested.",
+    "Latency is HTTP acknowledgement latency.",
+    "HTTP acknowledgement does not prove DB commit.",
+    "Database ID reconciliation is required.",
+    "Acknowledged rate during the window is a cohort metric; replies may arrive during drain.",
+    "Client-side queue waiting is not included in HTTP request latency."
+  ]
+}

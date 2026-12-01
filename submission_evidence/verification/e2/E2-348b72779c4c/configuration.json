@@ -1,0 +1,15 @@
+{
+  "run_id": "E2-348b72779c4c",
+  "scale_divisor": 20,
+  "campaign_seconds": 1800,
+  "stress_2x_seconds": 300,
+  "stress_3x_seconds": 300,
+  "plateau_rate": 40.75,
+  "batch_size": 10,
+  "workers": 16,
+  "max_pending": 64,
+  "hot_district": "D001",
+  "hot_district_fraction": 0.2,
+  "saturation_growth_threshold_batches": 100,
+  "created_at": "2026-12-01T07:19:12.486543+00:00"
+}
