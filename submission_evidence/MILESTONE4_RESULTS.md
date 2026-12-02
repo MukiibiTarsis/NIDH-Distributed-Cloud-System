@@ -9,7 +9,7 @@ Performance, concurrency, reliability, rolling restart, replay, and large-batch 
 | Experiment | Result | Evidence |
 |---|---|---|
 | E1 baseline | Three successful 600-second runs; 54,990 vaccinations and 4,770 sensor readings stored; zero missing acknowledged records | artifacts/m4/e1 |
-| E2 burst and stress | 59,600 vaccination records acknowledged and reconciled; p95 HTTP latency 2143.73 ms; backlog-growth warning at 2x; 3x phase not executed | artifacts/m4/e2/E2-348b72779c4c |
+| E2 burst and stress | 59,600 vaccination records acknowledged and reconciled; p95 HTTP latency 2143.73 ms; saturation detected at 2x by the configured backlog-growth criterion; testing stopped before 3x | artifacts/m4/e2/E2-348b72779c4c |
 | E3 dashboard concurrency | 200 configured virtual users; 11,828 requests; zero HTTP failures; summary p95 12.18 s; facility p95 11.87 s | artifacts/m4/e3/E3-24f519e4fedf |
 | E4 fault injection | YugabyteDB, RabbitMQ, and worker failure scenarios; 66,000 vaccinations and 5,730 sensor readings stored; zero missing acknowledged records | artifacts/m4/e4/final_report/E4_RESULTS.md |
 | E5 rolling restarts | Six selected-service restarts; 232 API health samples with zero observed failures; 18,330 vaccinations and 1,590 sensor readings stored | artifacts/m4/e5/E5-596e670d6155 |
@@ -24,7 +24,7 @@ Performance, concurrency, reliability, rolling restart, replay, and large-batch 
 
 ## 3. Remaining limitations
 - Annex C global phantom detection remains unverified because complete historical generator sent logs are unavailable.
-- E2 reached backlog-growth warning at 2x; a 3x phase was not executed.
+- E2 reached its configured saturation criterion during 2x stress; the permitted stop-at-saturation condition was applied, so 3x was not executed.
 - The supervised Milestone 4 session is not verified by these local experiments.
 
 ## 4. Important limitations
@@ -39,4 +39,4 @@ Performance, concurrency, reliability, rolling restart, replay, and large-batch 
 - Earlier failed or degraded attempts should remain available as supporting evidence and must not be described as successful baselines.
 
 ## 5. Conclusion
-The experiments demonstrate ingestion, run-scoped persistence, replay protection, tested recovery, versioned correction conflicts, and the 20-cycle ACK-then-kill durability test. The scaling model and measured worker optimization are documented. Global phantom verification, the unexecuted E2 3x phase, and supervised assessment remain limitations; full compliance is not claimed.
+The experiments demonstrate ingestion, run-scoped persistence, replay protection, tested recovery, versioned correction conflicts, and the 20-cycle ACK-then-kill durability test. The scaling model and measured worker optimization are documented. Global phantom verification remains incomplete and supervised assessment has not been confirmed; no claim of full compliance is made.

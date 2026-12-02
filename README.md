@@ -40,7 +40,7 @@
 
 #
 
-# The prototype contains 11 Docker Compose services:
+# The prototype contains 13 Docker Compose services (12 persistent services and one permissions initializer):
 
 #
 
@@ -208,7 +208,7 @@
 
 #
 
-# The expected application topology contains 11 running services.
+# The expected application topology contains 12 running services, with yb_permissions exiting successfully.
 
 #
 
@@ -649,3 +649,14 @@
 # YugabyteDB documentation:
 
 # https://docs.yugabyte.com/
+
+
+## Current implementation and Milestone 4 verification (2 December 2026)
+
+The current Compose configuration includes three RabbitMQ brokers, three YugabyteDB nodes, PostgreSQL, Redis, the API, vaccination worker, sensor worker, projector, and one-time yb_permissions initializer. The prototype also supports sensor ingestion and version-controlled vaccination corrections.
+
+Milestone 3 frozen revision: git tag m3-prototype (commit 2ae3763).
+
+Milestone 4 evidence: see submission_evidence/MILESTONE4_RESULTS.md and submission_evidence/m4_completion/. E2 detected backlog-growth saturation at 2x, satisfying the stated stop-at-saturation condition; the 3x phase was not executed. E6-B completed 100 competing-edit tests; Annex C D1 completed 20 ACK-then-kill cycles; the scaling model and measured optimization are documented. Historical global phantom verification remains unproven because complete sent logs are unavailable. The supervised assessment is separate and must be confirmed with the lecturer.
+
+For the current deployment, use: docker compose -f compose.yaml up -d
