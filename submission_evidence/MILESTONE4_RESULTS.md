@@ -16,10 +16,16 @@ Performance, concurrency, reliability, rolling restart, replay, and large-batch 
 | E6-A replay | 55 original batches containing 550 vaccination records replayed; all acknowledged; 550 matching vaccination, outcome, and projection rows verified | artifacts/m4/e6/replay |
 | E6-C large batches | Two 500-record batches; 1,000 records acknowledged and stored; p95 HTTP latency 2290.37 ms | artifacts/m4/e6/batch_stress/M4-754642c1492f |
 
-## 3. Outstanding requirements
-- E6-B: Two concurrent edits for each of 100 children were not demonstrated; the current API exposes no PUT/PATCH child-update endpoint.
-- Annex C: Global phantom detection was not demonstrated.
-- Annex C: Twenty ACK-then-kill durability cycles were not demonstrated.
+| E6-B concurrent edits | 100 synthetic records tested; 100 versioned corrections accepted (HTTP 200) and 100 conflicting stale edits rejected (HTTP 409) | submission_evidence/m4_completion/RUN-659f234679/e6b_results.json |
+| National scaling model | Estimated 20 equivalent measured test stacks at the E2 plateau rate for the national campaign plateau; extrapolation is not a production capacity guarantee | submission_evidence/m4_completion/RUN-659f234679/scaling_model.json |
+| Measured optimization | Two-worker configuration reduced acknowledgement p95 from 2253.19 to 2179.03 ms (3.29 percent); both tests reconciled | submission_evidence/m4_completion/RUN-659f234679/optimization.json |
+| Annex C D1 durability | 20 ACK-then-broker-kill cycles passed with zero acknowledged records missing after recovery | submission_evidence/m4_completion/RUN-659f234679/d1_results.json |
+| Database duplicate audit | 245778 stored vaccination rows; zero duplicate record-ID groups and zero duplicate logical-dose groups; global phantom status unverified | submission_evidence/m4_completion/RUN-659f234679/duplicate_audit.json |
+
+## 3. Remaining limitations
+- Annex C global phantom detection remains unverified because complete historical generator sent logs are unavailable.
+- E2 reached backlog-growth warning at 2x; a 3x phase was not executed.
+- The supervised Milestone 4 session is not verified by these local experiments.
 
 ## 4. Important limitations
 - HTTP acknowledgements confirm broker acceptance, not database commits. Persistence claims rely on separate run-scoped reconciliation.
@@ -33,4 +39,4 @@ Performance, concurrency, reliability, rolling restart, replay, and large-batch 
 - Earlier failed or degraded attempts should remain available as supporting evidence and must not be described as successful baselines.
 
 ## 5. Conclusion
-The completed experiments demonstrate successful ingestion, run-scoped persistence, replay protection, and recovery under the tested conditions. Full Milestone 4 compliance remains unverified until the outstanding E6-B and Annex C requirements are addressed or explicitly accepted as limitations.
+The experiments demonstrate ingestion, run-scoped persistence, replay protection, tested recovery, versioned correction conflicts, and the 20-cycle ACK-then-kill durability test. The scaling model and measured worker optimization are documented. Global phantom verification, the unexecuted E2 3x phase, and supervised assessment remain limitations; full compliance is not claimed.
