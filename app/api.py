@@ -231,3 +231,7 @@ def district_coverage(
             503,
             "Read projection unavailable; authoritative ingest unaffected",
         )
+
+
+from .conflict_api import router as conflict_router
+app.include_router(conflict_router)

@@ -1,0 +1,7 @@
+{
+  "stored_rows": 245778,
+  "duplicate_record_id_groups": 0,
+  "duplicate_logical_dose_groups": 0,
+  "global_phantom_status": "NOT VERIFIED: complete generator sent logs for all historical records are unavailable",
+  "duplicate_check_passed": true
+}

@@ -1,0 +1,7 @@
+{
+  "cycles_completed": 20,
+  "acknowledged_ids": 20,
+  "lost_acknowledged_ids": 0,
+  "passed": true,
+  "caveat": "Rabbit1 is first broker connection target; this checks broker-node kill after successful quorum publisher confirm, not proof of every fault mode."
+}

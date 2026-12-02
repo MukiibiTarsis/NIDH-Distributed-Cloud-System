@@ -1,0 +1,34 @@
+{"time": "2026-12-02T02:07:19.517752+00:00", "stage": "preflight_passed", "services": ["api", "postgres_read", "projector", "rabbit1", "rabbit2", "rabbit3", "redis", "sensor_worker", "worker", "yb1", "yb2", "yb3"], "output": "E:\\Exams\\Cloud and Distributd Computing\\NIDH_Milestone3_Hybrid_Starter\\artifacts\\m4\\completion\\RUN-659f234679"}
+{"time": "2026-12-02T02:07:19.535408+00:00", "stage": "step_start", "name": "E6-B"}
+{"time": "2026-12-02T02:07:19.664212+00:00", "stage": "conflict_code_prepared", "api": "E:\\Exams\\Cloud and Distributd Computing\\NIDH_Milestone3_Hybrid_Starter\\app\\api.py", "router": "E:\\Exams\\Cloud and Distributd Computing\\NIDH_Milestone3_Hybrid_Starter\\app\\conflict_api.py"}
+{"time": "2026-12-02T02:08:01.037519+00:00", "stage": "e6b_completed", "records_tested": 100, "accepted_and_rejected_pairs": 100, "http_status_counts": {"200": 100, "409": 100}, "passed": true, "notes": "Optimistic versioned corrections stored separately from original vaccination rows; 409 rejects conflicting stale writes."}
+{"time": "2026-12-02T02:08:01.039778+00:00", "stage": "step_start", "name": "Scaling"}
+{"time": "2026-12-02T02:08:01.064805+00:00", "stage": "scaling_model", "source": "Previously verified E1 and E2 run summaries", "scale_divisor": 20, "baseline_vaccination_records_s_measured": 30.55, "observed_e2_plateau_records_s": 40.75, "national_campaign_plateau_target_records_s": 815, "stack_equivalents_at_observed_e2_plateau": 20, "stack_equivalents_at_e1_rate": 27, "caveats": ["These are whole-test-stack equivalents, NOT independently measured per-node capacity", "Do not linearly assume cluster capacity without resource/network/partition constraints", "2x E2 stress previously showed queue growth, so extrapolation is optimistic"]}
+{"time": "2026-12-02T02:08:01.066304+00:00", "stage": "step_start", "name": "Optimization"}
+{"time": "2026-12-02T02:09:24.801313+00:00", "stage": "optimization_phase", "replicas": 1, "evidence_dir": "artifacts\\m4\\completion\\optimization\\M4-66cba690ab9c", "ack_p95_ms": 2253.1901, "reconciled": true}
+{"time": "2026-12-02T02:10:29.698330+00:00", "stage": "optimization_phase", "replicas": 2, "evidence_dir": "artifacts\\m4\\completion\\optimization\\M4-129d357e5c8a", "ack_p95_ms": 2179.03255, "reconciled": true}
+{"time": "2026-12-02T02:10:34.839025+00:00", "stage": "optimization_complete", "improvement_pct": 3.29, "improved": true}
+{"time": "2026-12-02T02:10:34.840914+00:00", "stage": "step_start", "name": "D1"}
+{"time": "2026-12-02T02:10:40.651372+00:00", "stage": "d1_cycle", "cycle": 1, "record_id": "06b8d719-93ec-4b7d-82e5-491bced0cd3c", "acknowledged": true, "stored_after_kill": true}
+{"time": "2026-12-02T02:10:44.681467+00:00", "stage": "d1_cycle", "cycle": 2, "record_id": "c87333ef-ba13-45ee-b836-3bf2e66760e3", "acknowledged": true, "stored_after_kill": true}
+{"time": "2026-12-02T02:10:48.154975+00:00", "stage": "d1_cycle", "cycle": 3, "record_id": "07f6dd1e-766e-4251-9e35-8bd0e71fbe22", "acknowledged": true, "stored_after_kill": true}
+{"time": "2026-12-02T02:10:51.609459+00:00", "stage": "d1_cycle", "cycle": 4, "record_id": "ccb403f4-215d-43be-9cac-c55ccf3a3f36", "acknowledged": true, "stored_after_kill": true}
+{"time": "2026-12-02T02:10:55.172188+00:00", "stage": "d1_cycle", "cycle": 5, "record_id": "560c3b2f-1266-40d9-8e47-b3f2a08e44f9", "acknowledged": true, "stored_after_kill": true}
+{"time": "2026-12-02T02:10:58.586772+00:00", "stage": "d1_cycle", "cycle": 6, "record_id": "35839f93-94da-4679-b940-1fcf96ea593e", "acknowledged": true, "stored_after_kill": true}
+{"time": "2026-12-02T02:11:02.172252+00:00", "stage": "d1_cycle", "cycle": 7, "record_id": "8a55d1a7-4601-498b-9e33-edf9df224efc", "acknowledged": true, "stored_after_kill": true}
+{"time": "2026-12-02T02:11:05.588054+00:00", "stage": "d1_cycle", "cycle": 8, "record_id": "e3b63a75-3e0a-4c24-af1a-f3e48453fd81", "acknowledged": true, "stored_after_kill": true}
+{"time": "2026-12-02T02:11:10.684944+00:00", "stage": "d1_cycle", "cycle": 9, "record_id": "ef94caca-fa0f-4e65-af52-c0b7d96be141", "acknowledged": true, "stored_after_kill": true}
+{"time": "2026-12-02T02:11:14.508336+00:00", "stage": "d1_cycle", "cycle": 10, "record_id": "3fd0a702-a2d2-4282-96b9-1cac7a8391cf", "acknowledged": true, "stored_after_kill": true}
+{"time": "2026-12-02T02:11:18.064128+00:00", "stage": "d1_cycle", "cycle": 11, "record_id": "5073862f-b1db-4669-8ebc-7820fa43b667", "acknowledged": true, "stored_after_kill": true}
+{"time": "2026-12-02T02:11:21.860624+00:00", "stage": "d1_cycle", "cycle": 12, "record_id": "c8660a3d-680f-4456-8a5a-893917d3ae94", "acknowledged": true, "stored_after_kill": true}
+{"time": "2026-12-02T02:11:25.498242+00:00", "stage": "d1_cycle", "cycle": 13, "record_id": "a8b4e8f3-97dc-4fd3-8d7e-1e1f7554205d", "acknowledged": true, "stored_after_kill": true}
+{"time": "2026-12-02T02:11:29.496651+00:00", "stage": "d1_cycle", "cycle": 14, "record_id": "35eecce9-793c-4b28-9947-7ffcd82f1539", "acknowledged": true, "stored_after_kill": true}
+{"time": "2026-12-02T02:11:34.032111+00:00", "stage": "d1_cycle", "cycle": 15, "record_id": "2c446271-2e41-47bf-bffc-7f41dfc68a6f", "acknowledged": true, "stored_after_kill": true}
+{"time": "2026-12-02T02:11:37.591900+00:00", "stage": "d1_cycle", "cycle": 16, "record_id": "9e796d19-3737-4452-8a63-5dd049f465d0", "acknowledged": true, "stored_after_kill": true}
+{"time": "2026-12-02T02:11:41.970825+00:00", "stage": "d1_cycle", "cycle": 17, "record_id": "8cf881f4-38bd-4275-8b93-15408f39dff7", "acknowledged": true, "stored_after_kill": true}
+{"time": "2026-12-02T02:11:45.576168+00:00", "stage": "d1_cycle", "cycle": 18, "record_id": "46250b2a-2d3d-4c0d-8bbb-69a4344c448a", "acknowledged": true, "stored_after_kill": true}
+{"time": "2026-12-02T02:11:49.062298+00:00", "stage": "d1_cycle", "cycle": 19, "record_id": "ddae69cf-8619-48de-b11f-bbf54cacd6fc", "acknowledged": true, "stored_after_kill": true}
+{"time": "2026-12-02T02:11:52.601336+00:00", "stage": "d1_cycle", "cycle": 20, "record_id": "b0d6b3d9-6806-4949-a0a9-1f61262c3d47", "acknowledged": true, "stored_after_kill": true}
+{"time": "2026-12-02T02:11:52.710929+00:00", "stage": "d1_complete", "cycles_completed": 20, "acknowledged_ids": 20, "lost_acknowledged_ids": 0, "passed": true, "caveat": "Rabbit1 is first broker connection target; this checks broker-node kill after successful quorum publisher confirm, not proof of every fault mode."}
+{"time": "2026-12-02T02:11:52.712397+00:00", "stage": "step_start", "name": "Duplicate audit"}
+{"time": "2026-12-02T02:11:55.610295+00:00", "stage": "duplicate_audit", "stored_rows": 245778, "duplicate_record_id_groups": 0, "duplicate_logical_dose_groups": 0, "global_phantom_status": "NOT VERIFIED: complete generator sent logs for all historical records are unavailable", "duplicate_check_passed": true}

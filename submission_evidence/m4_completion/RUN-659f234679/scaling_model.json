@@ -1,0 +1,14 @@
+{
+  "source": "Previously verified E1 and E2 run summaries",
+  "scale_divisor": 20,
+  "baseline_vaccination_records_s_measured": 30.55,
+  "observed_e2_plateau_records_s": 40.75,
+  "national_campaign_plateau_target_records_s": 815,
+  "stack_equivalents_at_observed_e2_plateau": 20,
+  "stack_equivalents_at_e1_rate": 27,
+  "caveats": [
+    "These are whole-test-stack equivalents, NOT independently measured per-node capacity",
+    "Do not linearly assume cluster capacity without resource/network/partition constraints",
+    "2x E2 stress previously showed queue growth, so extrapolation is optimistic"
+  ]
+}

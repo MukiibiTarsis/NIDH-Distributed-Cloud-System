@@ -1,0 +1,82 @@
+{
+  "optimization": "Increase vaccination worker replicas from 1 to 2",
+  "same_offered_rate_records_per_s": 40.75,
+  "same_duration_s": 30,
+  "baseline": {
+    "summary": {
+      "run_id": "M4-66cba690ab9c",
+      "started_at": "2026-12-02T02:08:08.452561+00:00",
+      "finished_at": "2026-12-02T02:08:42.612671+00:00",
+      "target_rate_records_per_second": 40.75,
+      "target_duration_seconds": 30.0,
+      "batch_size": 10,
+      "workers": 4,
+      "max_pending": 8,
+      "dispatch_elapsed_seconds": 30.0,
+      "total_elapsed_including_drain_seconds": 34.16,
+      "attempted_records": 600,
+      "acknowledged_records": 600,
+      "attempted_rate_during_window": 20.0,
+      "acknowledged_records_per_window_second": 20.0,
+      "acknowledged_rate_including_drain": 17.564,
+      "http_error_batches": 0,
+      "transport_error_batches": 0,
+      "latency_mean_ms": 2130.64,
+      "latency_p50_ms": 2115.608,
+      "latency_p95_ms": 2253.1901,
+      "latency_p99_ms": 2417.5528399999994,
+      "max_schedule_lag_ms": 15626.36186555028,
+      "limitations": [
+        "Only vaccination ingestion is tested.",
+        "Latency is HTTP acknowledgement latency.",
+        "HTTP acknowledgement does not prove DB commit.",
+        "Database ID reconciliation is required.",
+        "Acknowledged rate during the window is a cohort metric; replies may arrive during drain.",
+        "Client-side queue waiting is not included in HTTP request latency."
+      ]
+    },
+    "reconciled": true,
+    "evidence_dir": "artifacts\\m4\\completion\\optimization\\M4-66cba690ab9c",
+    "ack_p95_ms": 2253.1901
+  },
+  "optimized": {
+    "summary": {
+      "run_id": "M4-129d357e5c8a",
+      "started_at": "2026-12-02T02:09:33.255890+00:00",
+      "finished_at": "2026-12-02T02:10:06.444635+00:00",
+      "target_rate_records_per_second": 40.75,
+      "target_duration_seconds": 30.0,
+      "batch_size": 10,
+      "workers": 4,
+      "max_pending": 8,
+      "dispatch_elapsed_seconds": 30.0,
+      "total_elapsed_including_drain_seconds": 33.189,
+      "attempted_records": 600,
+      "acknowledged_records": 600,
+      "attempted_rate_during_window": 20.0,
+      "acknowledged_records_per_window_second": 20.0,
+      "acknowledged_rate_including_drain": 18.078,
+      "http_error_batches": 0,
+      "transport_error_batches": 0,
+      "latency_mean_ms": 2117.088,
+      "latency_p50_ms": 2108.2695000000003,
+      "latency_p95_ms": 2179.03255,
+      "latency_p99_ms": 2200.61355,
+      "max_schedule_lag_ms": 14970.681611564942,
+      "limitations": [
+        "Only vaccination ingestion is tested.",
+        "Latency is HTTP acknowledgement latency.",
+        "HTTP acknowledgement does not prove DB commit.",
+        "Database ID reconciliation is required.",
+        "Acknowledged rate during the window is a cohort metric; replies may arrive during drain.",
+        "Client-side queue waiting is not included in HTTP request latency."
+      ]
+    },
+    "reconciled": true,
+    "evidence_dir": "artifacts\\m4\\completion\\optimization\\M4-129d357e5c8a",
+    "ack_p95_ms": 2179.03255
+  },
+  "p95_latency_improvement_pct": 3.29,
+  "improved": true,
+  "interpretation": "Ingress ACK latency measures broker publish, not necessarily downstream worker benefit. A non-positive result is an honest failed optimization."
+}

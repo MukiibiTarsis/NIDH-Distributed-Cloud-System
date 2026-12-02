@@ -1,0 +1,10 @@
+{
+  "records_tested": 100,
+  "accepted_and_rejected_pairs": 100,
+  "http_status_counts": {
+    "200": 100,
+    "409": 100
+  },
+  "passed": true,
+  "notes": "Optimistic versioned corrections stored separately from original vaccination rows; 409 rejects conflicting stale writes."
+}
